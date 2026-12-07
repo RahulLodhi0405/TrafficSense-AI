@@ -1,0 +1,16 @@
+[33m891c444[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Initial commit: TrafficSense AI
+[33m01231de[m Initial commit: TrafficSense AI
+[33m4550b79[m Add TrafficSense AI smart traffic management system
+[33m1740b6a[m Initialize README with project details and setup instructions
+[33m17e62f5[m Improve vehicle detection, tracking and traffic dashboard
+[33m666c1cc[m Improve dashboard traffic trend chart
+[33ma7f6ede[m Complete Phase 2 to Phase 5 smart traffic system implementation
+[33m5bbbc45[m Add trained YOLO vehicle and emergency detection models
+[33md1004e8[m Update smart traffic management system with adaptive signal control
+[33mf371164[m Phase 5: adaptive signal control and emergency priority logic
+[33m6b2d2f7[m Phase 4: YOLO vehicle detection and counting
+[33m325d48f[m Phase 3: video capture setup
+[33m894b884[m Phase 2: database schema and config
+[33mee09a1e[m Set up Flask project structure
+[33mabd8d42[m Update gitignore
+[33m23caaf4[m Initial project setup

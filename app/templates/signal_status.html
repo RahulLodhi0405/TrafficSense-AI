@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Traffic signals | TrafficVision{% endblock %}
+{% block breadcrumb %}Traffic signals{% endblock %}
+{% block content %}
+<section class="page-intro"><div><p class="eyebrow">ADAPTIVE INTERSECTION CONTROL</p><h1>Traffic signals<span class="title-period">.</span></h1><p>Live signal phases, transition safety, and approach waiting estimates.</p></div><span class="live-badge"><i></i> SYNCHRONIZED WITH CONTROLLER</span></section>
+<section class="signal-status-summary">
+  <article class="surface-card signal-summary-card summary-primary"><span class="summary-label">Current approach</span><strong id="signal-road">--</strong><small>Controller-selected phase</small></article>
+  <article class="surface-card signal-summary-card"><span class="summary-label">Control mode</span><strong id="signal-mode">--</strong><small>Adaptive or priority operation</small></article>
+  <article class="surface-card signal-summary-card"><span class="summary-label" id="signal-duration-label">Green interval</span><strong><span id="signal-duration">--</span><small id="signal-duration-unit"> sec</small></strong><small>Server allocated duration</small></article>
+  <article class="surface-card signal-summary-card"><span class="summary-label">Phase timer</span><strong><span id="signal-remaining">--</span></strong><small>Server-synchronized phase or priority timer</small></article>
+</section>
+<section class="surface-card signal-visual-panel"><header class="section-head"><div><p class="eyebrow">FOUR-WAY INTERSECTION</p><h2>Signal state visualization</h2><p class="section-subtitle">Green, yellow clearance, and all-red states follow backend phase updates.</p></div><span class="metric-source-tag">LIVE BACKEND STATE</span></header>{% include "_intersection.html" %}<footer class="intersection-footer"><span><i class="signal-legend-dot legend-green"></i>Green active</span><span><i class="signal-legend-dot legend-yellow"></i>Yellow transition</span><span><i class="signal-legend-dot legend-red"></i>Red / all-red</span></footer></section>
+<section class="section-title-row section-title-compact"><div><p class="eyebrow">APPROACH CONDITIONS</p><h2>Traffic density and queue</h2><p>Visible vehicle occupancy is shown per camera; density and control demand use recent smoothed measurements. Unique passages are reported separately.</p></div></section>
+<section class="density-grid signal-density-grid">
+{% for road in ['North','South','East','West'] %}{% set key=road|lower %}
+  <article class="surface-card density-card"><div class="density-card-top"><span class="camera-direction">{{ road[0] }}</span><span class="density-card-road">{{ road }} approach</span><i class="density-dot dot-low" id="ss-{{ key }}-dot"></i></div><strong id="ss-{{ key }}-count">--</strong><small>Vehicles currently in view</small><small id="ss-{{ key }}-density">Density unavailable</small><small class="density-allocation" id="ss-{{ key }}-allocation">Allocated green: Calculating</small><div class="density-wait-row"><svg><use href="#icon-clock"/></svg><span>Red wait</span><b id="ss-{{ key }}-wait">Calculating</b></div></article>
+{% endfor %}
+</section>
+<section class="signal-safety-note"><span class="safety-check"><svg><use href="#icon-check"/></svg></span><div><strong>Software signal sequencing</strong><p>Displayed phases represent the traffic-control prototype state. No physical traffic-light hardware is controlled by this application.</p></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/signal_status.js', v=6) }}" defer></script>{% endblock %}

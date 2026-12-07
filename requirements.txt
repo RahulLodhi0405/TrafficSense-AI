@@ -1,0 +1,7 @@
+flask
+python-dotenv
+mysql-connector-python
+opencv-python
+ultralytics
+pytest
+psutil
