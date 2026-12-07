@@ -508,3 +508,4 @@ This project represents our practical application of Artificial Intelligence, Ma
 ---
 
 \<p align="center">   \<strong>TrafficSense AI\</strong>\<br>   Smarter Traffic. Adaptive Signals. Faster Emergency Response. \</p>
+
